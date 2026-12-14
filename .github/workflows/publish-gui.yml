@@ -58,8 +58,9 @@ permissions:
 # annotated tag) and replace both.
 
 env:
-  # gui/Cargo.toml rust-version (Bevy 0.20's minimum); Cargo.lock pins the rest.
-  RUST_TOOLCHAIN: "1.97.1"
+  # The release every Rust build here uses, as in rust-toolchain.toml (gui/Cargo.toml
+  # rust-version stays Bevy 0.20's minimum); Cargo.lock pins the rest.
+  RUST_TOOLCHAIN: "1.100.1"
   MATURIN_VERSION: "1.16.0"
 
 jobs:
