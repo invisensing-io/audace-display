@@ -3,6 +3,14 @@
 The desktop viewer, released on PyPI as `audace-display-gui` with
 audace-display at the same version (`pip install "audace-display[gui]"`).
 
+## 0.11.0
+
+No change to the viewer: released with audace-display 0.11.0 at the same
+version. The compression of a file recorded with inviCodec is shown in the
+summary and in the info text, in English and in French (`INVICODEC_RAW`;
+`INVICODEC_PHASE (phase sur une grille de 1,221e-04 rad, erreur ≤ 6,104e-05
+rad)`). Worker protocol 1, unchanged.
+
 ## 0.10.0
 
 No change to the viewer: released with audace-display 0.10.0 at the same

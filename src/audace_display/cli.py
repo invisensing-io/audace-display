@@ -289,11 +289,12 @@ def _content_type(f) -> tuple[int, str]:
 
 
 def _format_compression(f) -> Optional[str]:
-    """The HDF5 compression when the file is compressed (invisensing >=
-    1.4.0), with the bound of ``ZSTD_LOSSY_1E4``; ``None`` for an
-    uncompressed file::
+    """The HDF5 compression when the file is compressed, by the name of the
+    recorder's setting (``File.compression``), with the grid and the bound of
+    a rounded phase; ``None`` for an uncompressed file::
 
-        ZSTD_LOSSY_1E4 (phase on a 1.221e-04 rad grid, error <= 6.104e-05 rad)
+        INVICODEC_RAW
+        INVICODEC_PHASE (phase on a 1.221e-04 rad grid, error <= 6.104e-05 rad)
     """
     comp = getattr(f, "compression", None)
     if comp is None or comp == "NONE":

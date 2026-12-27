@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.11.0
+
+Requires `invisensing >= 1.9.0` (publish it to PyPI first). Released with
+`audace-display-gui` 0.11.0 (publish it first: the `gui` extra pins it).
+
+- **HDF5 files compressed with inviCodec**, Invisensing's own compression for
+  DAS recordings: `INVICODEC_RAW` (raw samples, lossless) and
+  `INVICODEC_PHASE` (phase rounded to a multiple of 2^-13 rad) open in every
+  view like any other file, with nothing to install or to set: invisensing
+  1.9.0 brings the HDF5 filter.
+- **`info` and the desktop viewer name the compression**, as for zstd:
+  `Compression : INVICODEC_RAW`, or `INVICODEC_PHASE (phase on a 1.221e-04 rad
+  grid, error <= 6.104e-05 rad)`.
+
 ## 0.10.0
 
 Requires `invisensing >= 1.7.0` (publish it to PyPI first). Released with

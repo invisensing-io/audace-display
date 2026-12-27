@@ -41,7 +41,7 @@ from .reader import (
 )
 from .demod import load_demodulator, DemodPlugin
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = [
     "AudaceDisplayError",

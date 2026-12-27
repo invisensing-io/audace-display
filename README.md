@@ -25,13 +25,14 @@ pip install audace-display[interactive] # + pyqtgraph backend (fast interactive)
 pip install "audace-display[gui]"       # + the desktop viewer (audace-display gui)
 ```
 
-Dependencies: `numpy`, `matplotlib`, `invisensing` >= 1.7.0 (the speed of light
-in the fibre a file states, and `--fiber-group-index`, since 1.7.0; gauge length and
-phase as strain and strain rate since 1.6.0; content-type registry revision 4 since 1.5.0;
+Dependencies: `numpy`, `matplotlib`, `invisensing` >= 1.9.0 (HDF5 files
+compressed with inviCodec since 1.9.0; the speed of light in the fibre a file
+states, and `--fiber-group-index`, since 1.7.0; gauge length and phase as strain
+and strain rate since 1.6.0; content-type registry revision 4 since 1.5.0;
 corrected line times since 1.4.0; actual trigger frequency since 1.3.0; O(1)
-seek and TDMS/SEG-Y streaming since 1.1.0). Optional
-`interactive` extra: `pyqtgraph` + `PyQt5`; optional `gui` extra: the desktop
-viewer, `audace-display-gui` at the same version.
+seek and TDMS/SEG-Y streaming since 1.1.0). Optional `interactive` extra:
+`pyqtgraph` + `PyQt5`; optional `gui` extra: the desktop viewer,
+`audace-display-gui` at the same version.
 
 ## Quick start
 
@@ -192,7 +193,9 @@ and aggregated on the fly into a `--max-time-bins x --max-space-bins` grid
 
 `.dat` and `.h5` / `.hdf5` stream natively; `.tdms` and `.sgy` stream too, and
 `--start-time` seeks directly (O(1) seek) -- both from invisensing 1.1.0, below
-the required invisensing >= 1.7.0.
+the required invisensing >= 1.9.0. An HDF5 that the recorder compressed
+(`INVICODEC_RAW`, `INVICODEC_PHASE`, `ZSTD`, `ZSTD_LOSSY_1E4`) opens like any
+other, in every view and in the desktop viewer: nothing to install or to set.
 
 ## Actual trigger frequency
 
@@ -263,8 +266,9 @@ format version, the code of the card that recorded the file (`Card : p21` --
 `p18`, `p21`, `s125` or `s500`, on every v1 file; an older file carries none,
 or the tag of a two-card run, read as its code), the other half of a split
 pair, the duration the writer recorded, the line period, the column a variance
-export was computed from, and the HDF5 compression when there is one (`ZSTD`,
-or `ZSTD_LOSSY_1E4` with its grid and error bound). The pipeline is never named
+export was computed from, and the HDF5 compression when there is one
+(`INVICODEC_RAW`, `ZSTD`, or `INVICODEC_PHASE` and `ZSTD_LOSSY_1E4` with their
+grid and error bound). The pipeline is never named
 from the flags any more (the SCHUBERT flag is deprecated). A legacy capture
 (content type 0) prints exactly what it always did, `MOZART` / `SCHUBERT`
 included.

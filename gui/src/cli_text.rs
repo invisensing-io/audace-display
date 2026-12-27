@@ -430,8 +430,8 @@ pub fn time_correction(lang: Lang, text: &str) -> String {
     out
 }
 
-/// The compression of a file: `ZSTD_LOSSY_1E4 (phase on a 1.221e-04 rad
-/// grid = 0.0135 nm/m, error <= 6.104e-05 rad)`.
+/// The compression of a file: `INVICODEC_RAW`, or `INVICODEC_PHASE (phase on
+/// a 1.221e-04 rad grid = 0.0135 nm/m, error <= 6.104e-05 rad)`.
 pub fn compression(lang: Lang, text: &str) -> String {
     if !fr(lang) {
         return text.to_string();
@@ -1035,6 +1035,15 @@ mod tests {
             "ZSTD_LOSSY_1E4 (phase sur une grille de 1,221e-04 rad = 1,347e-02 nm/m, erreur ≤ 6,104e-05 rad = 6,737e-03 nm/m)"
         );
         assert_eq!(compression(FR, "ZSTD"), "ZSTD");
+        for lang in [Lang::En, FR] {
+            assert_eq!(compression(lang, "INVICODEC_RAW"), "INVICODEC_RAW");
+        }
+        let phase = "INVICODEC_PHASE (phase on a 1.221e-04 rad grid, error <= 6.104e-05 rad)";
+        assert_eq!(compression(Lang::En, phase), phase);
+        assert_eq!(
+            compression(FR, phase),
+            "INVICODEC_PHASE (phase sur une grille de 1,221e-04 rad, erreur ≤ 6,104e-05 rad)"
+        );
         assert_eq!(timestamp(FR, "(none)"), "(aucun)");
         assert_eq!(stage(FR, "reading"), "lecture");
     }
